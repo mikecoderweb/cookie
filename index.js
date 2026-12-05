@@ -35,7 +35,7 @@ app.get('/', (req, res) => {
 
 app.get('/set-cookie', (req, res) => {
   res.cookie('theme', 'dark', { maxAge: 24 * 60 * 60 * 1000 });
-  res.json({ message: "'theme' cookie o'rnatildi (dark, 24 soat)" });
+  res.json({ message: "'theme' cookie örnatildi (dark, 24 soat)" });
 });
 
 app.get('/read-cookie', (req, res) => {
@@ -48,29 +48,29 @@ app.get('/login', (req, res) => {
     return res.status(400).json({ error: "'name' query parametri kerak. Masalan: /login?name=Ali" });
   }
   req.session.user = { name };
-  res.json({ message: `Xush kelibsiz, ${name}! Session yaratildi.`, user: req.session.user });
+  res.json({ message: `Xuş kelibsiz, ${name}! Session yaratildi.`, user: req.session.user });
 });
 
 app.get('/me', (req, res) => {
   if (req.session.user) {
     return res.json({ user: req.session.user });
   }
-  res.status(401).json({ error: 'Avtorizatsiyadan o\'tilmagan. Avval /login?name=... ga kiring.' });
+  res.status(401).json({ error: 'Avtorizatsiyadan ötilmagan. Avval /login?name=... ga kiring.' });
 });
 
 app.get('/logout', (req, res) => {
   req.session.destroy((err) => {
     if (err) {
-      return res.status(500).json({ error: 'Chiqishda xatolik yuz berdi.' });
+      return res.status(500).json({ error: 'Çiqişda xatolik yuz berdi.' });
     }
     res.clearCookie('connect.sid');
-    res.json({ message: 'Muvaffaqiyatli chiqdingiz. Session tugatildi.' });
+    res.json({ message: 'Muvaffaqiyatli çiqdingiz. Session tugatildi.' });
   });
 });
 
 app.get('/set-signed-cookie', (req, res) => {
   res.cookie('role', 'student', { signed: true });
-  res.json({ message: "'role' signed cookie o'rnatildi (student)" });
+  res.json({ message: "'role' signed cookie örnatildi (student)" });
 });
 
 app.get('/read-signed-cookie', (req, res) => {
@@ -78,5 +78,5 @@ app.get('/read-signed-cookie', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server http://localhost:${PORT} portida ishlamoqda`);
+  console.log(`Server http://localhost:${PORT} portida işlamoqda`);
 });
