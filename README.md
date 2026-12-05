@@ -1,18 +1,18 @@
 # Express cookie-parser + express-session mini loyiha
 
-## O'rnatish
-
-```bash
-npm install
-```
-
 ## Ishga tushirish
 
+Kerak bo'ladi: [Node.js](https://nodejs.org) 18 yoki undan yangi, Git.
+
 ```bash
+git clone https://github.com/mikecoderweb/cookie.git
+cd cookie
+npm install
 npm start
 ```
 
-Server `http://localhost:3000` da ishga tushadi.
+Server `http://localhost:3000` da ishga tushadi. Port band bo'lsa: `PORT=3001 npm start`.
+To'xtatish: `Ctrl+C`.
 
 ## Endpoint'lar (jadvaldagi barcha qadamlar)
 
